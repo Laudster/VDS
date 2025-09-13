@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for("static", filename="index.css")}}">
+    <title>VDS</title>
+</head>
+<body>
+    <a href="/teacher"> Teacher Form </a>
+
+    <div class="center">
+        <h1> Video Discussion Submission </h1>
+
+        <form action="/start" method="post">
+            <div class="password">
+                <input id="code" name="code" type="text" placeholder="Group Name"> <br>
+                <input disabled id="submit" type="submit" value="Start">
+            </div>
+        </form>
+    </div>
+
+    <div class="rect"></div>
+    <div class="tri tri1"></div>
+    <div class="circ"></div>
+    <div class="tri tri2"></div>
+</body>
+</html>
+
+<script>
+    const input = document.getElementById("code");
+    const button = document.getElementById("submit");
+
+    input.addEventListener("input", () => {
+        if (input.value.trim().length > 0) {
+            button.disabled = false;
+        } else button.disabled = true;
+    })
+</script>

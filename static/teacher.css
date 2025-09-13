@@ -1,0 +1,19 @@
+.center
+{
+    width: 70%;
+    display: flex;
+    justify-content: center;
+}
+
+.rows
+{
+    display: flex;
+    width: 50%;
+    justify-content: space-between;
+}
+
+input, textarea
+{
+    display: block;
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for("static", filename="teacher.css")}}">
+    <title>VDS</title>
+</head>
+<body>
+    <a href="/"> Back to Front </a>
+
+    <div class="center">
+        <div class="rows">
+        <div>
+            <h1> Initiate Lesson </h1>
+
+            <form action="/save-lesson" method="post">
+                <input name="url" type="url" placeholder="Youtube URL" value="{{task["url"]}}">
+                <textarea name="questions" placeholder="Questions">{{task["questions"]}}</textarea>
+                <textarea name="prompt" placeholder="GPT Prompt">{{task["prompt"]}}</textarea>
+                <label for="groups"> Number of Groups </label>
+                <input name="groups" id="groups" type="number" value="{{task["numGroups"]}}">
+                <input type="submit" value="Save">
+            </form>
+        </div>
+
+        <div>
+
+            <h1> Review </h1>
+
+            {% if not answers %}
+                <p> No groups </p>
+            {% else %}
+                <ul>
+                    {% for answer in answers %}
+                        <li style="display: inline;"> {{answer["group"]}} </li>
+
+                        {% if answer["finalAnswers"] != "" %}
+                            <a href="/submission/{{answer["group"]}}"> View Submission </a>
+                        {% else %}
+                            <p style="display: inline;color: red;"> Not yet submitted </p>
+                        {% endif %}
+
+                        <br><br>
+                    {% endfor %}
+                </ul>
+
+                <form action="/end-lesson" method="post">
+                    <input type="submit" value="Clear Everything">
+                </form>
+            {% endif %}
+        </div>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+html
+{
+    margin: 0;
+    background-color: #004aad;
+    overflow: hidden;
+}
+
+h1
+{
+    color: #d9d9d9;
+    font-size: 3rem;
+}
+
+.center
+{
+    text-align: center;
+}
+
+.password
+{
+    margin-top: 20vh;
+    display: inline-block;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 2rem;
+}
+
+.password input[type=text]
+{
+    width: 80%;
+    border: 0.3rem solid #d9d9d9;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.password input[type=submit]
+{
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 80%;
+    padding: 0.4rem;
+    border-radius: 0.6rem;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.password input[type=submit]:disabled 
+{
+    background-color: #b4b4b4;
+}
+
+.password input[type=submit]:enabled 
+{
+    background-color: #43e112;
+}
+
+.rect
+{
+    width: 30rem;
+    height: 30rem;
+    background-color: #1957a8;
+    position: absolute;
+    top: -10rem;
+    left: -5rem;
+    transform: rotate(40deg);
+    z-index: -1;
+}
+
+.tri
+{
+    width: 0;
+    height: 0;
+    border-left: 15rem solid transparent;
+    border-right: 15rem solid transparent;
+    border-bottom: 30rem solid #1957a8;
+    position: absolute;
+}
+
+.tri1
+{
+    bottom: -6rem;
+    left: 0;
+    transform: rotate(15deg);
+}
+
+.circ
+{
+    width: 40rem;
+    height: 40rem;
+    border-radius: 100%;
+    background-color: #1957a8;
+    position: absolute;
+    bottom: -10rem;
+    right: -10rem;
+}
+
+.tri2
+{
+    top: -12rem;
+    right: 0;
+    transform: rotate(255deg);
+    z-index: -1;
+}
+
+@media (max-width: 1700px) {
+    .rect
+    {
+        width: 20rem;
+        height: 20rem;
+    }
+
+    .circ
+    {
+        width: 30rem;
+        height: 30rem;
+    }
+
+    .tri
+    {
+        border-left: 10rem solid transparent;
+        border-right: 10rem solid transparent;
+        border-bottom: 25rem solid #1957a8;
+    }
+}
