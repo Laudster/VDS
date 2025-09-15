@@ -24,9 +24,9 @@
                             </p>
                         </div>
 
-                        <div class="side2">
+                        <div class="side2 scroll">
                             <h3> Questions to keep in mind </h3>
-                            <p id="questions"> {{task["questions"]}} </p>
+                            <p class="questions"> {{task["questions"]}} </p>
                         </div>
                     </div>
                 </div>
@@ -42,13 +42,64 @@
                     </video>
                 </div>
 
-                <div hidden id="3"></div>
+                <form id="form" action="/submit" method="post">
+                    <div hidden id="3">
+                        <div class="row">
+                            <div class="video-container">
+                                <button id="record" type="button" onclick="recording()"> Start recording </button>
+                                <video width="300" height="330" id="live" autoplay muted ></video>
+                            </div>
 
-                <div hidden id="4"></div>
+                            <div class="scroll">
+                                <p>
+                                    Now discuss what you have seen based on the questions:
+                                </p>
+                                
+                                <p class="questions"> {{task["questions"]}} </p>
+                            </div>
+                        </div>
+                    </div>
 
-                <div hidden id="5"></div>
+                    <div hidden id="4">
+                        <div class="row">
+                            <div>
+                                <h3> Write a summary </h3>
+                                <textarea name="summary" id="summary" cols="30" rows="10"></textarea>
+                            </div>
 
-                <div hidden id="6"></div>
+                            <div class="scroll">
+                                <h3> Questions </h3>
+                                <p class="questions"> {{task["questions"]}} </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div hidden id="5">
+                        <div class="row">
+                            <div>
+                                <h3> AI Critique </h3>
+                                <div class="scroll">
+                                    <p id="critique">  </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div hidden id="6">
+                        <div class="row">
+                            <div>
+                                <h3> Write your final answers </h3>
+                                <textarea name="finals" id="finals" cols="30" rows="10"></textarea>
+                                <input type="submit" value="Submit">
+                            </div>
+
+                            <div class="scroll">
+                                <h3> Questions </h3>
+                                <p class="questions"> {{task["questions"]}} </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
 
             <nav>

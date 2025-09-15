@@ -1,17 +1,21 @@
-from flask import Flask, render_template, session, redirect, request
-from flask_socketio import SocketIO
+from flask import Flask, render_template, session, redirect, request, jsonify
 from werkzeug.security import check_password_hash
 from dotenv import load_dotenv
-from os import getenv
+from os import getenv, path, mkdir
 from json import loads, dumps
 from words import generateNames
+from utils import compressVideo, aiSummary
+import threading
+from openai import OpenAI
+from shutil import rmtree
 
 load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = getenv("secret-key")
+app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 
-socket = SocketIO(app)
+client = OpenAI(api_key=getenv("api_key"))
 
 hashPass = getenv("password")
 
@@ -52,11 +56,20 @@ def taskF():
 
     return render_template("task.html", task=task, group=session["group"])
 
+@app.route("/critique", methods=["POST"])
+def critique():
+    data = request.get_json()  # parses JSON automatically
+    summary = data.get("summary")
+    
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Here is the answer of a group of students to a the task: '" + summary + "', now critique that given answer based on this earlier ai summary and answering of the questions:" + task["AISummary"] + " also take in mind this prompt: " + task["prompt"]}]
+    )
+    
+    return jsonify({"critique": response.choices[0].message.content})
+
 @app.route("/submit", methods=["POST"])
 def submit():
-    summary = request.form.get("summary")
-    final = request.form.get("finals")
-
     if not session["group"]:
         return "sneaky"
     else:
@@ -64,6 +77,15 @@ def submit():
         
         for v in answers:
             if v["group"] == session["group"]:
+                summary = request.form.get("summary")
+                final = request.form.get("finals")
+                video = request.files.get("video")
+                
+                filePath = path.join("static/videos", session["group"] + ".webm")
+                video.save(filePath)
+                thread = threading.Thread(target=compressVideo, args=(filePath, filePath.split(".webm")[0] + "Final.webm"))
+                thread.start()
+                
                 found = True
                 v["firstAnswers"] = summary
                 v["finalAnswers"] = final
@@ -74,15 +96,11 @@ def submit():
         if found == False:
             return "sneaky"
     
-    return redirect("/submitted")
+    return jsonify({"redirect": "/submitted"})
         
 @app.route("/submitted", methods=["GET"])
 def submitted():
     return render_template("submitted.html")
-
-@socket.on("critique")
-def critique(summary):
-    return "bla bla bla"
 
 @app.route("/auth", methods=["GET"])
 def auth():
@@ -131,7 +149,7 @@ def save():
     numGroups = int(request.form.get("groups"))
     groupNames = generateNames(numGroups)
 
-    task = {"url": url, "questions": questions, "prompt": prompt, "numGroups": numGroups}
+    task = {"url": url, "questions": questions, "prompt": prompt, "AISummary": "", "numGroups": numGroups}
     answers = []
 
     for i in range(numGroups):
@@ -142,6 +160,9 @@ def save():
     
     with open("answers.json", "w") as f:
         f.write(dumps(answers, indent=4))
+        
+    thread = threading.Thread(target=aiSummary, args=(client, url, questions, task))
+    thread.start()
 
     return redirect("/teacher", 302)
 
@@ -161,7 +182,10 @@ def end():
     with open("answers.json", "w") as f:
         f.write(dumps(answers, indent=4))
     
+    rmtree("static/videos")
+    mkdir("static/videos")
+    
     return redirect("/teacher", 302)
 
 if __name__ == "__main__":
-    socket.run(app, debug=True)
+    app.run(debug=True, port=5000)

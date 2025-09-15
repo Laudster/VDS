@@ -37,6 +37,11 @@ h1
     font-family: "Faustina", serif;
 }
 
+.task
+{
+    height: 40vh;
+}
+
 nav
 {
     display: flex;
@@ -48,6 +53,15 @@ nav
 {
     font-size: 1rem;
     cursor: pointer;
+    user-select: none;
+}
+
+.scroll
+{
+    max-height: 30vh;
+    overflow-y: scroll;
+    border-right: 1px solid;
+    line-height: 2rem;
 }
 
 #btn6
@@ -60,6 +74,7 @@ nav
     font-size: 2rem;
     display: inline;
     cursor: pointer;
+    user-select: none;
 }
 
 .picked
@@ -74,7 +89,7 @@ nav
     display: flex;
     width: 70%;
     margin: 0 auto;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 5rem;
     margin-right: 7rem;
 
@@ -82,6 +97,20 @@ nav
     border-radius: 0.3rem;
     padding: 1rem;
     padding-left: 5.5rem;
+}
+
+.video-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 220px;
+}
+
+#live
+{
+    width: 200px;
+    height: 230px;
+    object-fit: cover;
 }
 
 .row > div

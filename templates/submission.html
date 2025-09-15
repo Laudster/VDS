@@ -14,5 +14,11 @@
     <p> {{answers["firstAnswers"]}} </p>
     <h3> Final Answers </h3>
     <p> {{answers["finalAnswers"]}} </p>
+
+    <h3> Video </h3>
+    <video controls>
+        <source src="{{ url_for('static', filename='videos/' + group + 'Final.webm') }}" type="video/webm">
+        Your browser does not support the video tag.
+    </video>
 </body>
 </html>
