@@ -7,30 +7,36 @@
     <title>VDS</title>
 </head>
 <body>
-    <a href="/"> Back to Front </a>
+    <form action="/logout" method="post">
+        <input type="submit" value="Back to front">
+    </form>
 
     <div class="center">
         <div class="rows">
         <div>
             <h1> Initiate Lesson </h1>
 
+            <p> Write the title of your exercise, and the questions (max 10) you want students to respond to </p>
+
             <form action="/save-lesson" method="post">
+                <input type="text" name="title" placeholder="Title" value="{{task["title"]}}">
                 <input name="url" type="url" placeholder="Youtube URL" value="{{task["url"]}}">
-                <textarea name="questions" placeholder="Questions">{{task["questions"]}}</textarea>
-                <textarea name="prompt" placeholder="GPT Prompt">{{task["prompt"]}}</textarea>
-                <label for="groups"> Number of Groups </label>
-                <input name="groups" id="groups" type="number" value="{{task["numGroups"]}}">
+                <textarea rows="5" cols="50" name="questions" placeholder="Questions">{{task["questions"]}}</textarea>
+                <textarea cols="50" name="prompt" placeholder="The prompt generating the critique of the first draft response to the questions">{{task["prompt"]}}</textarea>
+                <label id="words" for="wordsSlider"> Max words for critique: {% if task["words"] %}{{task["words"]}}{% else %}30{% endif %} </label>
+                <input name="words" min="30" max="300" id="wordsSlider" type="range" value="{% if task["words"] %}{{task["words"]}}{% else %}30{% endif %}">
+                <label id="groups" for="groupSlider"> Number of groups: {% if task["numGroups"] %}{{task["numGroups"]}}{% else %}3{% endif %} </label>
+	            <input id="groupSlider" type="range" min="3" max="30" value="{% if task["numGroups"] %}{{task["numGroups"]}}{% else %}3{% endif %}" name="groups">
                 <input type="submit" value="Save">
             </form>
         </div>
 
         <div>
 
-            <h1> Review </h1>
 
-            {% if not answers %}
-                <p> No groups </p>
-            {% else %}
+            {% if answers %}
+                <h1> Group Overview </h1>
+
                 <ul>
                     {% for answer in answers %}
                         <li style="display: inline;"> {{answer["group"]}} </li>
@@ -53,4 +59,14 @@
     </div>
     </div>
 </body>
+
+<script>
+    document.getElementById("groupSlider").addEventListener("input", function() {
+        document.getElementById("groups").textContent = "Number of groups " + this.value;
+    });
+
+    document.getElementById("wordsSlider").addEventListener("input", function() {
+        document.getElementById("words").textContent = "Number of words for critique " + this.value;
+    })
+</script>
 </html>

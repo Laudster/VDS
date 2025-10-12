@@ -2,6 +2,7 @@ let page = 1;
 let hasCritique = false;
 
 const questions = document.getElementsByClassName("questions")
+const titles = [document.getElementById("title").textContent, "See video", "Discussion", "Summary of discussion", "Critique from ChatGPT", "Revise answers"]
 
 for (let i = 0; i < questions.length; i++) {
     questions[i].innerHTML = questions[i].textContent.replaceAll("\n", "<br>")
@@ -30,6 +31,7 @@ async function moveTo(point)
 
     document.getElementById(page).hidden = false;
     document.getElementById("btn" + page).classList.add("picked");
+    document.getElementById("title").textContent = titles[page - 1];
 
     if (page == 5 && hasCritique == false) {
         let response = await fetch("/critique", {

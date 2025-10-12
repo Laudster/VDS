@@ -63,7 +63,7 @@ def critique():
     
     response = client.chat.completions.create(
         model="gpt-4o-mini",
-        messages=[{"role": "user", "content": "Here is the answer of a group of students to a the task: '" + summary + "', now critique that given answer based on this earlier ai summary and answering of the questions:" + task["AISummary"] + " also take in mind this prompt: " + task["prompt"]}]
+        messages=[{"role": "user", "content": "Here is the answer of a group of students to a the task: '" + summary + "', now critique that given answer, with a maximum of '" + task["words"] + "', based on this earlier ai summary and answering of the questions:" + task["AISummary"] + " also take in mind this prompt: " + task["prompt"]}]
     )
     
     return jsonify({"critique": response.choices[0].message.content})
@@ -141,15 +141,17 @@ def save():
 
     global task, answers
 
+    title = request.form.get("title")
     url = request.form.get("url")
 
     questions = request.form.get("questions")
     prompt = request.form.get("prompt")
 
+    numWords = int(request.form.get("words"))
     numGroups = int(request.form.get("groups"))
     groupNames = generateNames(numGroups)
 
-    task = {"url": url, "questions": questions, "prompt": prompt, "AISummary": "", "numGroups": numGroups}
+    task = {"title": title, "url": url, "questions": questions, "prompt": prompt, "words": numWords, "AISummary": "", "numGroups": numGroups}
     answers = []
 
     for i in range(numGroups):
@@ -186,6 +188,11 @@ def end():
     mkdir("static/videos")
     
     return redirect("/teacher", 302)
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    session["admin"] = ""
+    return redirect("/", 302)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
