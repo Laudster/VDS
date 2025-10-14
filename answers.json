@@ -1,1 +1,27 @@
-[]
+[
+    {
+        "group": "Acclaimed Curriculum",
+        "firstAnswers": "",
+        "finalAnswers": ""
+    },
+    {
+        "group": "Illustrious Challenge",
+        "firstAnswers": "Summary",
+        "finalAnswers": "Finals"
+    },
+    {
+        "group": "Intelligent Workshop",
+        "firstAnswers": "",
+        "finalAnswers": ""
+    },
+    {
+        "group": "Refined Enlightenment",
+        "firstAnswers": "",
+        "finalAnswers": ""
+    },
+    {
+        "group": "Successful Inquest",
+        "firstAnswers": "",
+        "finalAnswers": ""
+    }
+]

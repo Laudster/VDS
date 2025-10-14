@@ -97,6 +97,18 @@ nav
     padding-left: 5.5rem;
 }
 
+.action
+{
+    background-color: rgb(230, 230, 230);
+    padding: 0.2rem;
+    border-radius: 0.2rem;
+    border: 1px solid;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: sans-serif;
+    margin-right: 0.5rem;
+}
+
 .video-container {
     display: flex;
     flex-direction: column;
@@ -120,4 +132,25 @@ p
 {
     font-size: 1.3rem;
     width: 80%;
+}
+
+.submit
+{
+    margin-top: 5vh;
+    background-color: #ccd9e6;
+    border: 2px solid #6ca4dd;
+    border-radius: 0.3rem;
+    font-size: 1.2rem;
+    padding: 0.2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.submit:hover
+{
+    color: rgb(132, 132, 132);
+    background-color: #edd76a;
+    border-color: #5c5959;
 }

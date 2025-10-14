@@ -12,7 +12,7 @@ from shutil import rmtree
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = getenv("secret-key")
+app.secret_key = getenv("secret_key")
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 
 client = OpenAI(api_key=getenv("api_key"))
@@ -63,7 +63,7 @@ def critique():
     
     response = client.chat.completions.create(
         model="gpt-4o-mini",
-        messages=[{"role": "user", "content": "Here is the answer of a group of students to a the task: '" + summary + "', now critique that given answer, with a maximum of '" + task["words"] + "', based on this earlier ai summary and answering of the questions:" + task["AISummary"] + " also take in mind this prompt: " + task["prompt"]}]
+        messages=[{"role": "user", "content": "Here is the answer of a group of students to a the task: '" + summary + "', now critique that given answer, with a maximum of '" + str(task["words"]) + "', based on this earlier ai summary and answering of the questions:" + task["AISummary"] + " also take in mind this prompt: " + task["prompt"]}]
     )
     
     return jsonify({"critique": response.choices[0].message.content})
