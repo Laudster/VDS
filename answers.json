@@ -1,26 +1,16 @@
 [
     {
-        "group": "Acclaimed Curriculum",
+        "group": "Valued Class",
+        "firstAnswers": "Test",
+        "finalAnswers": "Test"
+    },
+    {
+        "group": "Clever Undertaking",
         "firstAnswers": "",
         "finalAnswers": ""
     },
     {
-        "group": "Illustrious Challenge",
-        "firstAnswers": "Summary",
-        "finalAnswers": "Finals"
-    },
-    {
-        "group": "Intelligent Workshop",
-        "firstAnswers": "",
-        "finalAnswers": ""
-    },
-    {
-        "group": "Refined Enlightenment",
-        "firstAnswers": "",
-        "finalAnswers": ""
-    },
-    {
-        "group": "Successful Inquest",
+        "group": "Precious Pedagogy",
         "firstAnswers": "",
         "finalAnswers": ""
     }

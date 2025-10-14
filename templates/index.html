@@ -7,7 +7,7 @@
     <title>VDS</title>
 </head>
 <body>
-    <a href="/teacher"> Teacher Form </a>
+    <a class="teacher" href="/teacher"> Teacher Form </a>
 
     <div class="center">
         <div>
@@ -17,6 +17,8 @@
 
         <form action="/start" method="post">
             <div class="password">
+                <p id="error" style="color: red;"> </p>
+
                 <input id="code" name="code" type="text" placeholder="Group Name"> <br>
                 <input disabled id="submit" type="submit" value="Start">
             </div>
@@ -38,5 +40,7 @@
         if (input.value.trim().length > 0) {
             button.disabled = false;
         } else button.disabled = true;
-    })
+    });
+
+    document.getElementById("error").textContent = location.search.split("=")[1].replaceAll("_", " ");
 </script>

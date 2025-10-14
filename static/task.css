@@ -90,6 +90,8 @@ nav
     width: 70%;
     margin: 0 auto;
     gap: 5rem;
+    align-items: flex-start;
+    margin-right: 7rem;
 
     background-color: rgb(220, 215, 215);
     border-radius: 0.3rem;

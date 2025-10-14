@@ -1,4 +1,4 @@
-from flask import Flask, render_template, session, redirect, request, jsonify
+from flask import Flask, render_template, session, redirect, request, jsonify, send_file
 from werkzeug.security import check_password_hash
 from dotenv import load_dotenv
 from os import getenv, path, mkdir
@@ -37,8 +37,12 @@ def start():
     code = request.form.get("code")
 
     for v in answers:
-        if v["group"] == code:
-            session["group"] = code
+        if v["group"].upper() == code.upper():
+            
+            if v["firstAnswers"] or v["finalAnswers"] != "":
+                return redirect("/?error=Allerede_svart_oppgaven", 301)
+            
+            session["group"] = v["group"]
             return redirect("/task", 302)
 
 @app.route("/task", methods=["GET"])
@@ -81,7 +85,7 @@ def submit():
                 final = request.form.get("finals")
                 video = request.files.get("video")
                 
-                filePath = path.join("static/videos", session["group"] + ".webm")
+                filePath = path.join("videos", session["group"] + ".webm")
                 video.save(filePath)
                 thread = threading.Thread(target=compressVideo, args=(filePath, filePath.split(".webm")[0] + "Final.webm"))
                 thread.start()
@@ -134,6 +138,13 @@ def submission(group):
         if v["group"] == group:
             return render_template("submission.html", group=group, answers=v)
 
+@app.route("/video/<video>")
+def video(video):
+    if session.get("admin" != "True"):
+        return "begone evil doer"
+    
+    return send_file(path.join("videos", video), mimetype="video/webm", as_attachment=False, conditional=True)
+
 @app.route("/save-lesson", methods=["POST"])
 def save():
     if session.get("admin") != "True":
@@ -184,8 +195,8 @@ def end():
     with open("answers.json", "w") as f:
         f.write(dumps(answers, indent=4))
     
-    rmtree("static/videos")
-    mkdir("static/videos")
+    rmtree("videos")
+    mkdir("videos")
     
     return redirect("/teacher", 302)
 

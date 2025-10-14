@@ -17,7 +17,7 @@
 
     <h3> Video </h3>
     <video controls>
-        <source src="{{ url_for('static', filename='videos/' + group + 'Final.webm') }}" type="video/webm">
+        <source src="{{ url_for('video', video=group + 'Final.webm') }}" type="video/webm">
         Your browser does not support the video tag.
     </video>
 </body>

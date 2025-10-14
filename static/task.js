@@ -133,18 +133,29 @@ function stop()
 submissionForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const formData = new FormData();
+    if (recordedBlob || document.getElementById("upload").value) {
+        const formData = new FormData();
     
-    formData.append("video", recordedBlob, "user-recording.webm");
-    formData.append("summary", document.getElementById("summary").value);
-    formData.append("finals", document.getElementById("finals").value);
+        if (recordedBlob) {
+            formData.append("video", recordedBlob, "user-recording.webm");
+        } else {
+            formData.append("video", document.getElementById("upload").files[0], "user-recording.webm");
+        }
 
-    const response = await fetch(submissionForm.action, {
-        method: submissionForm.method,
-        body: formData
-    });
+        formData.append("summary", document.getElementById("summary").value);
+        formData.append("finals", document.getElementById("finals").value);
+    
+        const response = await fetch(submissionForm.action, {
+            method: submissionForm.method,
+            body: formData
+        });
+    
+    
+        const result = await response.json();
+        window.location.href = result.redirect;
+    } else {
+        document.getElementById("error").textContent = "No video bozo";
 
-
-    const result = await response.json();
-    window.location.href = result.redirect;
+        setTimeout(() => document.getElementById("error").textContent = "", 5000)
+    }
 })

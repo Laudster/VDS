@@ -129,3 +129,15 @@ h1
         border-bottom: 25rem solid #1957a8;
     }
 }
+
+.teacher
+{
+    color: #1957a8;
+    text-decoration: none;
+    border-bottom: 1px solid -webkit-link;
+}
+
+.teacher:hover
+{
+    color: -webkit-link;
+}
