@@ -40,15 +40,17 @@ def start():
         if v["group"].upper() == code.upper():
             
             if v["firstAnswers"] or v["finalAnswers"] != "":
-                return redirect("/?error=Allerede_svart_oppgaven", 301)
+                return redirect("/?error=Already_submitted_answers", 301)
             
             session["group"] = v["group"]
             return redirect("/task", 302)
+        
+    return redirect("/?error=Can't_find_group", 301)
 
 @app.route("/task", methods=["GET"])
 def taskF():
     if not session["group"]:
-        return "sneaky"
+        return redirect("/?error=Not_authorized_to_enter_task", 301)
     else:
         found = False
         
@@ -56,7 +58,7 @@ def taskF():
             if v["group"] == session["group"]: found = True
         
         if found == False:
-            return "sneaky"
+            return redirect("/?error=Not_authorized_to_enter_task", 301)
 
     return render_template("task.html", task=task, group=session["group"])
 
@@ -100,6 +102,7 @@ def submit():
         if found == False:
             return "sneaky"
     
+    session["group"] = ""
     return jsonify({"redirect": "/submitted"})
         
 @app.route("/submitted", methods=["GET"])
@@ -206,4 +209,4 @@ def logout():
     return redirect("/", 302)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=False, port=5000)

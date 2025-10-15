@@ -44,6 +44,8 @@ async function moveTo(point)
 
         document.getElementById("critique").textContent = result["critique"];
         hasCritique = true;
+
+        document.getElementById("loading").remove();
     }
 }
 
@@ -154,7 +156,7 @@ submissionForm.addEventListener("submit", async (event) => {
         const result = await response.json();
         window.location.href = result.redirect;
     } else {
-        document.getElementById("error").textContent = "No video bozo";
+        document.getElementById("error").textContent = "You need to attach or record the video discussion";
 
         setTimeout(() => document.getElementById("error").textContent = "", 5000)
     }
